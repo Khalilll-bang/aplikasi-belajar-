@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arabiyyun fī Ḥayātī — عَرَبِيٌّ فِي حَيَاتِي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --royal-emerald: #032D22;
+      --emerald-900: #064E3B;
+      --emerald-800: #065F46;
+      --emerald-700: #047857;
+      --emerald-100: #D1FAE5;
+      --emerald-50: #ECFDF5;
+      --gold: #D4AF37;
+      --gold-light: #F6E7B4;
+      --gold-soft: #FBF5E6;
+      --gold-700: #B45309;
+      --gold-border: rgba(212, 175, 55, 0.35);
+      --bg-top: #FAF7F0;
+      --bg-mid: #F3EDE0;
+      --bg-bot: #ECFDF5;
+      --surface: #FFFEFA;
+      --surface-var: #F3EDE0;
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --success: #16A34A;
+      --error: #DC2626;
+      --shadow: 0 10px 28px rgba(3, 45, 34, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --bg-top: #032D22;
+      --bg-mid: #071410;
+      --bg-bot: #0E211B;
+      --surface: #0E211B;
+      --surface-var: #163229;
+      --text-main: #F5F2EB;
+      --text-muted: #B7C9C2;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --emerald-100: rgba(16, 185, 129, 0.18);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bot) 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .bg-ornament {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(circle at 88% 10%, rgba(212, 175, 55, 0.16), transparent 45%),
+        radial-gradient(circle at 12% 88%, rgba(4, 120, 87, 0.12), transparent 50%);
+    }
+
+    .font-display { font-family: 'Playfair Display', Georgia, serif; }
+    .font-arabic { font-family: 'Amiri', serif; direction: rtl; }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .nav-rail {
+      display: none;
+      width: 250px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--gold-border);
+      padding: 24px 16px;
+      flex-direction: column;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 8px 18px;
+      border-bottom: 1px solid var(--gold-border);
+      margin-bottom: 8px;
+    }
+
+    .monogram {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--gold-light), var(--emerald-900));
+      border: 2px solid var(--gold);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-family: 'Amiri', serif;
+      font-size: 24px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+      width: 100%;
+    }
+
+    .nav-item:hover { background: var(--gold-soft); color: var(--text-main); }
+    .nav-item.active {
+      background: linear-gradient(135deg, var(--royal-emerald), var(--emerald-800));
+      color: #fff;
+      border-color: var(--gold);
+      box-shadow: 0 4px 12px rgba(6, 78, 59, 0.25);
+    }
+
+    .main-area {
+      flex: 1;
+      padding-bottom: 88px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, var(--royal-emerald) 0%, var(--emerald-900) 55%, var(--emerald-800) 100%);
+      color: #fff;
+      padding: 24px 20px;
+      border-bottom: 2px solid var(--gold);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-banner::after {
+      content: '۞';
+      position: absolute;
+      right: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 92px;
+      color: rgba(212, 175, 55, 0.14);
+      pointer-events: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .luxury-card {
+      background: var(--surface);
+      border: 1px solid var(--gold-border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      text-align: center;
+    }
+
+    .stat-box {
+      padding: 10px 6px;
+      border-radius: 14px;
+      background: var(--surface-var);
+      border: 1px solid var(--gold-border);
+    }
+
+    .stat-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--emerald-700);
+    }
+
+    [data-theme="dark"] .stat-val { color: var(--gold-light); }
+
+    .stat-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .btn-primary {
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, var(--emerald-900), var(--emerald-700));
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-gold {
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--gold-light);
+      background: linear-gradient(135deg, #B45309, #D4AF37);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-outline {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-border);
+      background: var(--surface);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-border);
+      background: var(--surface);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--emerald-900);
+      color: #fff;
+      border-color: var(--gold);
+    }
+
+    .list-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    .station-card {
+      background: var(--surface);
+      border: 1px solid var(--gold-border);
+      border-radius: 18px;
+      padding: 16px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .station-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--gold-soft);
+      color: var(--gold-700);
+      border: 1px solid var(--gold-border);
+      white-space: nowrap;
+    }
+
+    [data-theme="dark"] .badge { color: var(--gold-light); }
+
+    .search-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--gold-border);
+      background: var(--surface);
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--gold); }
+
+    .option-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--gold-border);
+      background: var(--surface);
+      color: var(--text-main);
+      font-size: 17px;
+      text-align: right;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .option-btn.selected {
+      border: 2px solid var(--gold);
+      background: var(--emerald-100);
+    }
+
+    .chat-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 8px 4px;
+    }
+
+    .bubble {
+      max-width: 82%;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid var(--gold-border);
+    }
+
+    .bubble.ai {
+      align-self: flex-start;
+      background: var(--surface-var);
+      border-bottom-left-radius: 4px;
+    }
+
+    .bubble.user {
+      align-self: flex-end;
+      background: var(--emerald-900);
+      color: #fff;
+      border-color: var(--gold);
+      border-bottom-right-radius: 4px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1.5px solid var(--gold-border);
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px 12px;
+      z-index: 20;
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .bottom-btn {
+      min-width: 56px;
+      min-height: 48px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 12px;
+      padding: 4px 8px;
+    }
+
+    .bottom-btn.active {
+      color: var(--emerald-700);
+      background: var(--gold-soft);
+    }
+
+    [data-theme="dark"] .bottom-btn.active { color: var(--gold-light); }
+
+    .progress-bar-bg {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-var);
+      overflow: hidden;
+      border: 1px solid var(--gold-border);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--emerald-800), var(--gold));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    @media (min-width: 820px) {
+      .nav-rail { display: flex; }
+      .bottom-nav { display: none; }
+      .main-area { padding-bottom: 24px; }
+    }
+
+    @media (max-width: 540px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-ornament"></div>
+
+  <div class="app-shell">
+    <aside class="nav-rail">
+      <div class="brand-lockup">
+        <div class="monogram">ع</div>
+        <div>
+          <div class="font-display" style="font-weight:700;font-size:16px;">Arabiyyun</div>
+          <div class="font-arabic" style="font-size:13px;color:var(--gold-700);">عَرَبِيٌّ فِي حَيَاتِي</div>
+        </div>
+      </div>
+
+      <button class="nav-item active" data-tab="dashboard" onclick="switchTab('dashboard')">🏠 Beranda</button>
+      <button class="nav-item" data-tab="world" onclick="switchTab('world')">🌍 Peta Dunia Arab</button>
+      <button class="nav-item" data-tab="vocab" onclick="switchTab('vocab')">📚 Kamus Kosakata</button>
+      <button class="nav-item" data-tab="roleplay" onclick="switchTab('roleplay')">🎭 Simulasi Percakapan</button>
+      <button class="nav-item" data-tab="mission" onclick="switchTab('mission')">🎯 Latihan Misi</button>
+
+      <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px;">
+        <button class="btn-outline" onclick="toggleTheme()" id="themeBtnDesktop">🌙 Mode Gelap</button>
+        <button class="btn-outline" onclick="speakArabic('السَّلَامُ عَلَيْكُمْ، مَرْحَبًا بِكُمْ فِي عَرَبِيٌّ فِي حَيَاتِي')">🔊 Uji Audio Arab</button>
+      </div>
+    </aside>
+
+    <main class="main-area" id="mainView"></main>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="bottom-btn active" data-tab="dashboard" onclick="switchTab('dashboard')"><span>🏠</span><span>Beranda</span></button>
+    <button class="bottom-btn" data-tab="world" onclick="switchTab('world')"><span>🌍</span><span>Peta</span></button>
+    <button class="bottom-btn" data-tab="vocab" onclick="switchTab('vocab')"><span>📚</span><span>Kosakata</span></button>
+    <button class="bottom-btn" data-tab="roleplay" onclick="switchTab('roleplay')"><span>🎭</span><span>Simulasi</span></button>
+    <button class="bottom-btn" data-tab="mission" onclick="switchTab('mission')"><span>🎯</span><span>Misi</span></button>
+  </nav>
+
+  <script>
+    const LOCATIONS = [
+      { id: 'loc_house', level: 1, ar: 'البيت', idName: 'Rumah', icon: '🏠', desc: 'Kosakata rumah, posisi benda, dan mencari kunci yang hilang.' },
+      { id: 'loc_shop', level: 1, ar: 'المتجر', idName: 'Toko', icon: '🛒', desc: 'Belanja kebutuhan harian, menanyakan harga, dan berhitung.' },
+      { id: 'loc_restaurant', level: 1, ar: 'المطعم', idName: 'Restoran', icon: '🍽️', desc: 'Memesan makanan, berinteraksi dengan pelayan, dan koreksi pesanan.' },
+      { id: 'loc_grocery', level: 1, ar: 'البقالة', idName: 'Minimarket', icon: '🏪', desc: 'Mencari produk di rak dan mengikuti petunjuk arah.' },
+      { id: 'loc_school', level: 2, ar: 'المدرسة', idName: 'Sekolah', icon: '🏫', desc: 'Perkenalan diri dan percakapan di lingkungan sekolah.' },
+      { id: 'loc_university', level: 2, ar: 'الجامعة', idName: 'Kampus', icon: '🎓', desc: 'Hari pertama kuliah, ruang kelas, dan diskusi akademik.' },
+      { id: 'loc_library', level: 2, ar: 'المكتبة', idName: 'Perpustakaan', icon: '📚', desc: 'Meminjam buku dan mencari literatur di rak.' },
+      { id: 'loc_hospital', level: 3, ar: 'المستشفى', idName: 'Rumah Sakit', icon: '🏥', desc: 'Menjelaskan keluhan kesehatan dan berkonsultasi dengan dokter.' },
+      { id: 'loc_airport', level: 4, ar: 'المطار', idName: 'Bandara', icon: '✈️', desc: 'Paspor, gerbang keberangkatan, dan prosedur perjalanan.' },
+      { id: 'loc_hotel', level: 4, ar: 'الفندق', idName: 'Hotel', icon: '🏨', desc: 'Pemesanan kamar dan komunikasi dengan resepsionis.' },
+      { id: 'loc_mosque', level: 5, ar: 'المسجد', idName: 'Masjid', icon: '🕌', desc: 'Salam Islami, menanyakan tempat wudhu, dan adab berbicara.' },
+      { id: 'loc_cafe', level: 5, ar: 'المقهى', idName: 'Kafe', icon: '☕', desc: 'Obrolan santai bersama teman, memesan kopi, dan membayar tagihan.' }
+    ];
+
+    const VOCABULARY = [
+      { ar: 'بَابٌ', id: 'Pintu', exAr: 'فَتَحَ أَحْمَدُ البَابَ.', exId: 'Ahmad membuka pintu.', cat: 'house', mastery: 85 },
+      { ar: 'طَاوِلَةٌ', id: 'Meja', exAr: 'الكِتَابُ عَلَى الطَّاوِلَةِ.', exId: 'Buku itu di atas meja.', cat: 'house', mastery: 80 },
+      { ar: 'كُرْسِيٌّ', id: 'Kursi', exAr: 'أَجْلِسُ عَلَى الكُرْسِيِّ.', exId: 'Saya duduk di atas kursi.', cat: 'house', mastery: 90 },
+      { ar: 'مِفْتَاحٌ', id: 'Kunci', exAr: 'أَبْحَثُ عَنْ مِفْتَاحِي.', exId: 'Saya mencari kunciku.', cat: 'house', mastery: 70 },
+      { ar: 'مَاءٌ', id: 'Air', exAr: 'أَشْرَبُ المَاءَ البَارِدَ.', exId: 'Saya minum air dingin.', cat: 'food', mastery: 95 },
+      { ar: 'خُبْزٌ', id: 'Roti', exAr: 'اشْتَرَيْتُ الخُبْزَ.', exId: 'Saya membeli roti.', cat: 'food', mastery: 82 },
+      { ar: 'أَرُزٌّ', id: 'Nasi', exAr: 'آكُلُ الأَرُزَّ مَعَ الدَّجَاجِ.', exId: 'Saya makan nasi dengan ayam.', cat: 'food', mastery: 92 },
+      { ar: 'عَصِيرٌ', id: 'Jus', exAr: 'عَصِيرُ البُرْتُقَالِ لَذِيذٌ.', exId: 'Jus jeruk itu enak.', cat: 'food', mastery: 88 },
+      { ar: 'قَلَمٌ', id: 'Pena', exAr: 'كَتَبْتُ بِالقَلَمِ.', exId: 'Saya menulis dengan pena.', cat: 'study', mastery: 95 },
+      { ar: 'كِتَابٌ', id: 'Buku', exAr: 'أَقْرَأُ كِتَابَ اللُّغَةِ.', exId: 'Saya membaca buku bahasa.', cat: 'study', mastery: 94 },
+      { ar: 'جَوَازُ السَّفَرِ', id: 'Paspor', exAr: 'أَيْنَ جَوَازُ سَفَرِكَ؟', exId: 'Di mana paspormu?', cat: 'travel', mastery: 78 },
+      { ar: 'مَسْجِدٌ', id: 'Masjid', exAr: 'نُصَلِّي فِي المَسْجِدِ.', exId: 'Kami sholat di masjid.', cat: 'community', mastery: 96 },
+      { ar: 'قَهْوَةٌ', id: 'Kopi', exAr: 'أَشْرَبُ القَهْوَةَ صَبَاحًا.', exId: 'Saya minum kopi di pagi hari.', cat: 'community', mastery: 90 }
+    ];
+
+    const MISSIONS = [
+      {
+        id: 'm1',
+        titleAr: 'أَشْيَاءُ فِي البَيْتِ',
+        titleId: 'Benda-benda di Rumah',
+        xp: 30,
+        promptAr: 'مَا هَذَا؟ (أَجْلِسُ عَلَيْهِ لِأَسْتَرِيحَ)',
+        promptId: 'Apa ini? (Sesuatu untuk duduk beristirahat)',
+        audioAr: 'مَا هَذَا الشَّيْءُ فِي الغُرْفَةِ؟',
+        options: ['كُرْسِيٌّ', 'بَابٌ', 'سَرِيرٌ', 'حَقِيبَةٌ'],
+        answer: 'كُرْسِيٌّ',
+        explanation: 'كُرْسِيٌّ (Kursiyyun) berarti kursi yang digunakan untuk duduk.'
+      },
+      {
+        id: 'm2',
+        titleAr: 'أُرِيدُ الطَّعَامَ',
+        titleId: 'Memesan di Restoran',
+        xp: 40,
+        promptAr: 'قَالَ النَّادِلُ: «مَاذَا تُرِيدُ أَنْ تَشْرَبَ؟»',
+        promptId: 'Pelayan bertanya: "Apa yang ingin Anda minum?" Pilih jawaban yang sopan:',
+        audioAr: 'مَاذَا تُرِيدُ أَنْ تَشْرَبَ؟',
+        options: ['أُرِيدُ المَاءَ مِنْ فَضْلِكَ', 'لَا أَعْرِفُ الكِتَابَ', 'أَيْنَ مِفْتَاحُ الغُرْفَةِ؟', 'السَّيَّارَةُ أَمَامَ البَيْتِ'],
+        answer: 'أُرِيدُ المَاءَ مِنْ فَضْلِكَ',
+        explanation: 'Menambahkan «مِنْ فَضْلِكَ» (tolong/silakan) membuat pesanan terdengar santun.'
+      },
+      {
+        id: 'm3',
+        titleAr: 'فِي المَتْجَرِ',
+        titleId: 'Berbelanja di Toko',
+        xp: 50,
+        promptAr: 'اسْتَمِعْ وَحَدِّدْ: كَمْ سِعْرُ الحَلِيبِ؟',
+        promptId: 'Kalimat: «الحَلِيبُ بِخَمْسَةِ رِيَالَاتٍ.» Berapa harga susu?',
+        audioAr: 'الحَلِيبُ بِخَمْسَةِ رِيَالَاتٍ.',
+        options: ['5 Riyal (خَمْسَةُ رِيَالَاتٍ)', '10 Riyal (عَشَرَةُ رِيَالَاتٍ)', '2 Riyal (رِيَالَانِ)', '3 Riyal (ثَلَاثَةُ رِيَالَاتٍ)'],
+        answer: '5 Riyal (خَمْسَةُ رِيَالَاتٍ)',
+        explanation: 'خَمْسَةٌ (Khamsah) berarti lima.'
+      }
+    ];
+
+    const ROLEPLAY_SCENARIOS = {
+      restaurant: {
+        name: 'النَّادِلُ كَرِيم',
+        role: 'Pelayan Restoran',
+        greetingAr: 'أَهْلاً وَسَهْلاً بِكَ فِي مَطْعَمِنَا! مَاذَا تُرِيدُ أَنْ تَطْلُبَ اليَوْمَ؟',
+        greetingId: 'Selamat datang di restoran kami! Apa yang ingin Anda pesan hari ini?',
+        chips: ['أُرِيدُ الأَرُزَّ وَالدَّجَاجَ', 'أُرِيدُ المَاءَ مِنْ فَضْلِكَ', 'الحِسَابُ مِنْ فَضْلِكَ'],
+        replies: [
+          { kw: 'أرز|دجاج|طعام', ar: 'طَلَبٌ مُمْتَازٌ! هَلْ تُرِيدُ مَشْرُوبًا مَعَ الوَجْبَةِ؟', id: 'Pesanan luar biasa! Apakah Anda mau minuman bersama hidangannya?' },
+          { kw: 'ماء|عصير|قهوة', ar: 'حَاضِرٌ، سَأُحْضِرُ المَشْرُوبَ حَالاً. شُكْرًا لَكَ!', id: 'Siap, saya akan membawakan minumannya segera. Terima kasih!' },
+          { kw: 'حساب', ar: 'المَجْمُوعُ ثَلَاثُونَ رِيَالاً. شُكْرًا لِزِيَارَتِكَ!', id: 'Totalnya 30 Riyal. Terima kasih atas kunjungan Anda!' }
+        ]
+      },
+      taxi: {
+        name: 'السَّائِقُ أَبُو فَهْد',
+        role: 'Sopir Taksi',
+        greetingAr: 'السَّلَامُ عَلَيْكُمْ! إِلَى أَيْنَ تَذْهَبُ يَا أَخِي؟',
+        greetingId: 'Assalamu\'alaikum! Ke mana tujuan Anda hari ini?',
+        chips: ['إِلَى الجَامِعَةِ مِنْ فَضْلِكَ', 'كَمِ الأُجْرَةُ؟', 'شُكْرًا لَكَ'],
+        replies: [
+          { kw: 'جامعة|مطار|فندق', ar: 'عَلَى الرَّأْسِ وَالعَيْنِ، الطَّرِيقُ مَفْتُوحٌ اليَوْمَ.', id: 'Dengan senang hati, jalanan lancar hari ini.' },
+          { kw: 'أجرة|كم', ar: 'الأُجْرَةُ عِشْرُونَ رِيَالاً فَقَطْ.', id: 'Ongkosnya hanya 20 Riyal saja.' },
+          { kw: 'شكر', ar: 'عَفْوًا، وَصَلْنَا بِالسَّلَامَةِ!', id: 'Sama-sama, kita sudah sampai dengan selamat!' }
+        ]
+      }
+    };
+
+    const state = {
+      tab: 'dashboard',
+      theme: localStorage.getItem('arabiyyun_theme') || 'light',
+      xp: Number(localStorage.getItem('arabiyyun_xp') || 180),
+      streak: Number(localStorage.getItem('arabiyyun_streak') || 5),
+      completedMissions: JSON.parse(localStorage.getItem('arabiyyun_completed') || '["m1"]'),
+      levelFilter: 0,
+      vocabFilter: 'all',
+      vocabQuery: '',
+      missionIdx: 0,
+      selectedOpt: null,
+      missionFeedback: null,
+      rpKey: 'restaurant',
+      chat: []
+    };
+
+    if (state.theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+
+    function saveState() {
+      localStorage.setItem('arabiyyun_xp', String(state.xp));
+      localStorage.setItem('arabiyyun_streak', String(state.streak));
+      localStorage.setItem('arabiyyun_completed', JSON.stringify(state.completedMissions));
+      localStorage.setItem('arabiyyun_theme', state.theme);
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      if (state.theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+      saveState();
+      render();
+    }
+
+    function speakArabic(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'ar-SA';
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function switchTab(tab) {
+      state.tab = tab;
+      document.querySelectorAll('[data-tab]').forEach(el => {
+        el.classList.toggle('active', el.dataset.tab === tab);
+      });
+      if (tab === 'roleplay' && state.chat.length === 0) {
+        initRoleplay(state.rpKey);
+      } else {
+        render();
+      }
+    }
+
+    function initRoleplay(key) {
+      state.rpKey = key;
+      const sc = ROLEPLAY_SCENARIOS[key];
+      state.chat = [{ role: 'ai', name: sc.name, ar: sc.greetingAr, id: sc.greetingId }];
+      render();
+    }
+
+    function sendRoleplay(text) {
+      const msg = (text || '').trim();
+      if (!msg) return;
+      state.chat.push({ role: 'user', name: 'أَنْتَ (Anda)', ar: msg, id: '' });
+      const sc = ROLEPLAY_SCENARIOS[state.rpKey];
+      const norm = msg.replace(/[\u064B-\u065F]/g, '');
+      const match = sc.replies.find(r => new RegExp(r.kw).test(norm));
+      const reply = match || { ar: 'أَحْسَنْتَ! هَلْ يُمْكِنُكَ التَّوْضِيحُ أَكْثَرَ؟', id: 'Bagus! Bisakah Anda jelaskan lebih lanjut?' };
+      state.chat.push({ role: 'ai', name: sc.name, ar: reply.ar, id: reply.id });
+      render();
+    }
+
+    function renderDashboard() {
+      const fluencyPct = Math.min(100, 45 + state.completedMissions.length * 15);
+      return `
+        <header class="hero-banner">
+          <div class="container" style="padding:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+              <div>
+                <div style="font-size:12px;color:var(--gold-light);font-weight:700;">MARHABAN • أَهْلاً وَسَهْلاً</div>
+                <h1 class="font-display" style="font-size:26px;margin:4px 0;">Arabiyyun fī Ḥayātī</h1>
+                <div class="font-arabic" style="font-size:16px;color:var(--gold-light);">عِشِ المَوْقِفَ، تَكَلَّمْ بِالعَرَبِيَّةِ</div>
+              </div>
+              <button class="btn-outline" onclick="toggleTheme()" style="background:rgba(255,255,255,0.12);color:#fff;border-color:var(--gold);">
+                ${state.theme === 'dark' ? '☀️ Mode Terang' : '🌙 Mode Gelap'}
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <div class="container">
+          <section class="luxury-card">
+            <div class="stats-grid">
+              <div class="stat-box"><div class="stat-val">${state.xp}</div><div class="stat-lbl">Total Poin XP</div></div>
+              <div class="stat-box"><div class="stat-val">${state.streak} 🔥</div><div class="stat-lbl">Hari Beruntun</div></div>
+              <div class="stat-box"><div class="stat-val">${state.completedMissions.length}/${MISSIONS.length}</div><div class="stat-lbl">Misi Selesai</div></div>
+              <div class="stat-box"><div class="stat-val">${fluencyPct}%</div><div class="stat-lbl">Skor Kefasihan</div></div>
+            </div>
+          </section>
+
+          <section class="luxury-card" style="background:linear-gradient(135deg,var(--royal-emerald),var(--emerald-800));color:#fff;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
+              <div style="flex:1;min-width:240px;">
+                <span class="badge" style="background:rgba(255,255,255,0.14);color:var(--gold-light);">MISI REKOMENDASI</span>
+                <h2 class="font-display" style="font-size:22px;margin:10px 0 4px;">Latihan Kontekstual Bahasa Arab</h2>
+                <p style="font-size:13px;color:var(--gold-light);line-height:1.5;">
+                  Kuasai percakapan nyata di rumah, toko, restoran, bandara, hingga masjid lengkap dengan pelafalan audio.
+                </p>
+              </div>
+              <button class="btn-gold" onclick="switchTab('mission')">Mulai Misi Sekarang ▶</button>
+            </div>
+          </section>
+
+          <section class="luxury-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <h3 class="font-display" style="font-size:18px;">Perkembangan 6 Keterampilan Bahasa</h3>
+              <span class="badge">Kefasihan ${fluencyPct}%</span>
+            </div>
+            ${[
+              ['Menyimak (Istima\')', 74],
+              ['Berbicara (Kalam)', 68],
+              ['Membaca (Qira\'ah)', 84],
+              ['Menulis (Kitabah)', 72],
+              ['Kosakata (Mufradat)', 82],
+              ['Tata Bahasa (Qawa\'id)', 70]
+            ].map(([name, val]) => `
+              <div style="margin-bottom:10px;">
+                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-bottom:4px;">
+                  <span>${name}</span><span>${val}%</span>
+                </div>
+                <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${val}%"></div></div>
+              </div>
+            `).join('')}
+          </section>
+
+          <section class="action-grid">
+            <div class="luxury-card" style="cursor:pointer;" onclick="switchTab('world')">
+              <div style="font-size:26px;margin-bottom:6px;">🌍</div>
+              <h4 class="font-display" style="font-size:16px;">Peta Dunia Arab</h4>
+              <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">Jelajahi 12+ lokasi kehidupan nyata dari Level 1 hingga Level 5.</p>
+            </div>
+            <div class="luxury-card" style="cursor:pointer;" onclick="switchTab('roleplay')">
+              <div style="font-size:26px;margin-bottom:6px;">🎭</div>
+              <h4 class="font-display" style="font-size:16px;">Simulasi Percakapan</h4>
+              <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">Berlatih dialog interaktif dengan pelayan restoran & sopir taksi.</p>
+            </div>
+            <div class="luxury-card" style="cursor:pointer;" onclick="switchTab('vocab')">
+              <div style="font-size:26px;margin-bottom:6px;">📚</div>
+              <h4 class="font-display" style="font-size:16px;">Kamus Mufradat</h4>
+              <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">Kosakata berharakat lengkap beserta contoh kalimat & audio suara.</p>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderWorld() {
+      const items = state.levelFilter === 0 ? LOCATIONS : LOCATIONS.filter(l => l.level === state.levelFilter);
+      return `
+        <header class="hero-banner">
+          <div class="container" style="padding:0;">
+            <h1 class="font-display" style="font-size:24px;">🌍 Peta Simulasi Dunia Arab</h1>
+            <p style="font-size:12px;color:var(--gold-light);margin-top:4px;">Pilih lokasi untuk melatih konteks percakapan bahasa Arab.</p>
+          </div>
+        </header>
+        <div class="container">
+          <div class="chip-row">
+            ${[0,1,2,3,4,5].map(lv => `
+              <button class="chip ${state.levelFilter===lv?'active':''}" onclick="state.levelFilter=${lv};render();">
+                ${lv===0 ? 'Semua Level' : 'Level ' + lv}
+              </button>
+            `).join('')}
+          </div>
+          <div class="list-grid">
+            ${items.map(loc => `
+              <div class="station-card" onclick="speakArabic('${loc.ar}');switchTab('mission');">
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <div style="font-size:32px;">${loc.icon}</div>
+                  <div>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                      <span class="font-arabic" style="font-size:19px;font-weight:700;">${loc.ar}</span>
+                      <span style="font-size:12px;color:var(--text-muted);">(${loc.idName})</span>
+                    </div>
+                    <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">${loc.desc}</div>
+                  </div>
+                </div>
+                <span class="badge">L${loc.level}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderVocab() {
+      const cats = [
+        ['all', 'Semua'],
+        ['house', 'Rumah'],
+        ['food', 'Makanan'],
+        ['study', 'Belajar'],
+        ['travel', 'Perjalanan'],
+        ['community', 'Komunitas']
+      ];
+      const q = state.vocabQuery.toLowerCase();
+      const filtered = VOCABULARY.filter(v =>
+        (state.vocabFilter === 'all' || v.cat === state.vocabFilter) &&
+        (v.ar.includes(state.vocabQuery) || v.id.toLowerCase().includes(q) || v.exId.toLowerCase().includes(q))
+      );
+
+      return `
+        <header class="hero-banner">
+          <div class="container" style="padding:0;">
+            <h1 class="font-display" style="font-size:24px;">📚 Kamus Kosakata (المُفْرَدَاتُ)</h1>
+            <p style="font-size:12px;color:var(--gold-light);margin-top:4px;">Ketuk tombol speaker untuk mendengarkan pelafalan bahasa Arab.</p>
+          </div>
+        </header>
+        <div class="container">
+          <input class="search-input" placeholder="Cari kata bahasa Arab atau arti Indonesia..." value="${state.vocabQuery.replace(/"/g, '&quot;')}" oninput="state.vocabQuery=this.value;render();" />
+          <div class="chip-row">
+            ${cats.map(([k, lbl]) => `
+              <button class="chip ${state.vocabFilter===k?'active':''}" onclick="state.vocabFilter='${k}';render();">${lbl}</button>
+            `).join('')}
+          </div>
+          <div class="list-grid">
+            ${filtered.map(v => `
+              <div class="luxury-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <div>
+                    <div class="font-arabic" style="font-size:24px;font-weight:700;color:var(--emerald-700);">${v.ar}</div>
+                    <div style="font-weight:700;font-size:15px;margin-top:2px;">${v.id}</div>
+                  </div>
+                  <button class="btn-outline" onclick="speakArabic('${v.ar} ${v.exAr}')">🔊 Dengarkan</button>
+                </div>
+                <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--gold-border);">
+                  <div class="font-arabic" style="font-size:17px;">${v.exAr}</div>
+                  <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${v.exId}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMission() {
+      const m = MISSIONS[state.missionIdx];
+      return `
+        <header class="hero-banner">
+          <div class="container" style="padding:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div class="font-arabic" style="font-size:22px;font-weight:700;">${m.titleAr}</div>
+                <div style="font-size:12px;color:var(--gold-light);">${m.titleId} • Latihan ${state.missionIdx + 1} dari ${MISSIONS.length}</div>
+              </div>
+              <span class="badge">+${m.xp} XP</span>
+            </div>
+          </div>
+        </header>
+        <div class="container">
+          <div class="luxury-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+              <span class="badge">Audio Pertanyaan</span>
+              <button class="btn-outline" onclick="speakArabic('${m.audioAr}')">🔊 Putar Audio Arab</button>
+            </div>
+            <div class="font-arabic" style="font-size:23px;font-weight:700;line-height:1.6;">${m.promptAr}</div>
+            <p style="font-size:13px;color:var(--text-muted);margin-top:6px;">${m.promptId}</p>
+          </div>
+
+          <div>
+            ${m.options.map((opt, idx) => `
+              <button class="option-btn ${state.selectedOpt === opt ? 'selected' : ''}" onclick="state.selectedOpt='${opt.replace(/'/g, "\\'")}';render();">
+                <span style="font-size:12px;color:var(--text-muted);">${idx + 1}</span>
+                <span class="font-arabic" style="font-size:19px;font-weight:600;">${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          ${state.missionFeedback ? `
+            <div class="luxury-card" style="border-color:${state.missionFeedback.ok ? 'var(--success)' : 'var(--error)'};">
+              <strong style="color:${state.missionFeedback.ok ? 'var(--success)' : 'var(--error)'};">
+                ${state.missionFeedback.ok ? '✅ Tepat Sekali!' : '❌ Belum Tepat, Coba Lagi'}
+              </strong>
+              <p style="font-size:13px;margin-top:6px;">${state.missionFeedback.text}</p>
+            </div>
+          ` : ''}
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn-primary" style="flex:1;" onclick="checkMissionAnswer()">Periksa Jawaban</button>
+            <button class="btn-gold" onclick="nextMission()">Latihan Berikutnya ▶</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function checkMissionAnswer() {
+      const m = MISSIONS[state.missionIdx];
+      if (!state.selectedOpt) {
+        state.missionFeedback = { ok: false, text: 'Silakan pilih salah satu jawaban terlebih dahulu.' };
+        render();
+        return;
+      }
+      if (state.selectedOpt === m.answer) {
+        if (!state.completedMissions.includes(m.id)) {
+          state.completedMissions.push(m.id);
+          state.xp += m.xp;
+          saveState();
+        }
+        state.missionFeedback = { ok: true, text: m.explanation };
+      } else {
+        state.missionFeedback = { ok: false, text: 'Jawaban belum cocok. Coba dengarkan audio atau perhatikan arti kalimatnya.' };
+      }
+      render();
+    }
+
+    function nextMission() {
+      state.missionIdx = (state.missionIdx + 1) % MISSIONS.length;
+      state.selectedOpt = null;
+      state.missionFeedback = null;
+      render();
+    }
+
+    function renderRoleplay() {
+      const sc = ROLEPLAY_SCENARIOS[state.rpKey];
+      return `
+        <header class="hero-banner">
+          <div class="container" style="padding:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+              <div>
+                <div class="font-arabic" style="font-size:21px;font-weight:700;">${sc.name}</div>
+                <div style="font-size:12px;color:var(--gold-light);">Simulasi Interaktif • ${sc.role}</div>
+              </div>
+              <div class="chip-row">
+                <button class="chip ${state.rpKey==='restaurant'?'active':''}" onclick="initRoleplay('restaurant')">🍽️ Restoran</button>
+                <button class="chip ${state.rpKey==='taxi'?'active':''}" onclick="initRoleplay('taxi')">🚕 Taksi</button>
+              </div>
+            </div>
+          </div>
+        </header>
+        <div class="container">
+          <div class="luxury-card">
+            <div class="chat-box">
+              ${state.chat.map(c => `
+                <div class="bubble ${c.role}">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+                    <span class="font-arabic" style="font-size:12px;font-weight:700;opacity:0.85;">${c.name}</span>
+                    ${c.role === 'ai' ? `<button class="btn-outline" style="min-height:28px;padding:2px 8px;font-size:11px;" onclick="speakArabic('${c.ar.replace(/'/g, "\\'")}')">🔊</button>` : ''}
+                  </div>
+                  <div class="font-arabic" style="font-size:19px;line-height:1.5;">${c.ar}</div>
+                  ${c.id ? `<div style="font-size:11px;opacity:0.8;margin-top:4px;">${c.id}</div>` : ''}
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="chip-row" style="margin:12px 0;">
+              ${sc.chips.map(ch => `
+                <button class="chip font-arabic" style="font-size:14px;" onclick="sendRoleplay('${ch.replace(/'/g, "\\'")}')">${ch}</button>
+              `).join('')}
+            </div>
+
+            <div style="display:flex;gap:8px;">
+              <input id="rpInput" class="search-input" placeholder="Ketik balasan bahasa Arab atau pilih saran cepat di atas..." onkeydown="if(event.key==='Enter')sendRoleplay(this.value)" />
+              <button class="btn-primary" onclick="sendRoleplay(document.getElementById('rpInput').value)">Kirim</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      const view = document.getElementById('mainView');
+      if (state.tab === 'dashboard') view.innerHTML = renderDashboard();
+      else if (state.tab === 'world') view.innerHTML = renderWorld();
+      else if (state.tab === 'vocab') view.innerHTML = renderVocab();
+      else if (state.tab === 'mission') view.innerHTML = renderMission();
+      else if (state.tab === 'roleplay') view.innerHTML = renderRoleplay();
+
+      const themeBtn = document.getElementById('themeBtnDesktop');
+      if (themeBtn) themeBtn.textContent = state.theme === 'dark' ? '☀️ Mode Terang' : '🌙 Mode Gelap';
+    }
+
+    render();
+  </script>
+</body>
+</html>
